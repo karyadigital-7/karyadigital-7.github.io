@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Katalog pre-order Dapur & Rupa PO — makanan rumahan dan barang custom buatan tangan. Pesan langsung lewat WhatsApp, pengiriman terjadwal." />
+  <title>Dapur & Rupa PO — Katalog Pre-Order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F8F6;
+      --ink: #181818;
+      --accent: #1B5E4A;
+      --line: #DCDCD7;
+      --line-strong: #B6B6AE;
+      --muted: #5C5C57;
+      --muted-soft: #6E6E68;
+      --radius: 6px;
+      --max: 1180px;
+      --gutter: clamp(20px, 5vw, 48px);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px var(--gutter);
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .batch-info {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+    }
+
+    .batch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .batch-pill::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .batch-sep {
+      color: var(--line-strong);
+    }
+
+    /* ===== FILTER BAR ===== */
+    .filter-section {
+      padding: 28px 0 8px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 10px 18px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      color: var(--ink);
+      min-height: 44px;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 220px;
+      max-width: 320px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--bg);
+      font-size: 0.9rem;
+      min-height: 44px;
+      transition: border-color 0.2s;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted-soft);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--muted-soft);
+      pointer-events: none;
+    }
+
+    .result-count {
+      font-size: 0.78rem;
+      color: var(--muted-soft);
+      margin-top: 14px;
+    }
+
+    /* ===== PRODUCT GRID ===== */
+    .catalog-section {
+      padding: 8px 0 56px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-top: 24px;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 24px;
+    }
+
+    .product-media {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #EFEFEA;
+      margin-bottom: 16px;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .product-category {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted-soft);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .product-name {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 1.2rem;
+      line-height: 1.25;
+      letter-spacing: -0.005em;
+      margin-bottom: 6px;
+      overflow-wrap: break-word;
+    }
+
+    .product-price {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 1.02rem;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 10px;
+    }
+
+    .product-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--accent);
+    }
+
+    .status-line.status-limited .status-dot {
+      background: #B4762C;
+    }
+
+    .status-line.status-limited {
+      color: #8A5A1E;
+    }
+
+    .status-line.status-limited .status-dot {
+      background: #B4762C;
+    }
+
+    .status-line.status-closed {
+      color: var(--muted-soft);
+    }
+
+    .status-line.status-closed .status-dot {
+      background: var(--line-strong);
+    }
+
+    .product-note {
+      font-size: 0.82rem;
+      color: var(--muted-soft);
+    }
+
+    .po-btn {
+      align-self: flex-start;
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 12px 22px;
+      border-radius: var(--radius);
+      min-height: 44px;
+      transition: background 0.2s;
+    }
+
+    .po-btn:hover {
+      background: var(--accent);
+    }
+
+    .po-btn:disabled {
+      background: var(--line-strong);
+      color: var(--bg);
+      cursor: not-allowed;
+    }
+
+    .empty-state {
+      display: none;
+      padding: 40px 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ===== RULES SECTION ===== */
+    .rules-section {
+      border-top: 1px solid var(--line);
+      padding: 56px 0;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(1.6rem, 3.8vw, 2.2rem);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 26px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .rule-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .rule-num {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      flex-shrink: 0;
+      line-height: 1.6;
+      min-width: 26px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rule-text {
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .rule-text strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.08rem;
+      color: var(--ink);
+    }
+
+    .footer-brand span {
+      color: var(--accent);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      padding: 6px 0;
+      display: inline-block;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--muted-soft);
+    }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 24, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 22px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 1.3rem;
+      line-height: 1.25;
+      letter-spacing: -0.005em;
+      overflow-wrap: break-word;
+    }
+
+    .modal-close {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      color: var(--muted);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .modal-close:hover {
+      background: var(--line);
+      color: var(--ink);
+    }
+
+    .modal-close svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .modal-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .modal-info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-size: 0.85rem;
+    }
+
+    .modal-info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-info-label {
+      color: var(--muted-soft);
+      flex-shrink: 0;
+    }
+
+    .modal-info-value {
+      color: var(--ink);
+      text-align: right;
+      font-weight: 500;
+      overflow-wrap: break-word;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .field-input,
+    .field-textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--bg);
+      font-size: 0.9rem;
+      min-height: 44px;
+      transition: border-color 0.2s;
+    }
+
+    .field-textarea {
+      resize: vertical;
+      min-height: 72px;
+      line-height: 1.55;
+    }
+
+    .field-input:focus,
+    .field-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .field-hint {
+      font-size: 0.75rem;
+      color: var(--muted-soft);
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      width: fit-content;
+    }
+
+    .qty-btn {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--ink);
+      transition: background 0.2s;
+    }
+
+    .qty-btn:hover {
+      background: var(--line);
+    }
+
+    .qty-value {
+      min-width: 48px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .modal-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 14px 0 4px;
+      border-top: 1px solid var(--line);
+      font-size: 0.95rem;
+    }
+
+    .modal-total-label {
+      color: var(--muted);
+    }
+
+    .modal-total-value {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.15rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .modal-foot {
+      padding: 14px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wa-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: var(--accent);
+      color: var(--bg);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 14px 22px;
+      border-radius: var(--radius);
+      min-height: 48px;
+      transition: background 0.2s;
+      width: 100%;
+    }
+
+    .wa-submit:hover {
+      background: var(--ink);
+    }
+
+    .wa-submit svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .modal-foot-note {
+      font-size: 0.75rem;
+      color: var(--muted-soft);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* ===== RESPONSIF ===== */
+    @media (min-width: 560px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .batch-info {
+        justify-content: flex-end;
+        text-align: right;
+      }
+
+      .filter-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px 24px;
+      }
+
+      .rules-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px 40px;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px 28px;
+      }
+
+      .rules-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .modal {
+        max-width: 600px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* Fokus aksesibilitas */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">Dapur <span>&amp; Rupa</span> PO</a>
+      <div class="batch-info" id="batchInfo">
+        <span class="batch-pill">Batch #04</span>
+        <span class="batch-sep">•</span>
+        <span>Tutup Minggu, 20.00 WIB</span>
+        <span class="batch-sep">•</span>
+        <span>Pengiriman Rabu</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== FILTER & SEARCH ===== -->
+    <section class="filter-section" aria-label="Filter katalog">
+      <div class="container">
+        <div class="filter-row">
+          <div class="filter-tabs" role="group" aria-label="Filter kategori produk">
+            <button type="button" class="filter-btn active" data-filter="semua" aria-pressed="true">Semua</button>
+            <button type="button" class="filter-btn" data-filter="makanan" aria-pressed="false">Makanan</button>
+            <button type="button" class="filter-btn" data-filter="custom" aria-pressed="false">Barang Custom</button>
+          </div>
+
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Cari nama item…"
+              aria-label="Cari nama item"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+        <div class="result-count" id="resultCount" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===== KATALOG ===== -->
+    <section class="catalog-section" aria-label="Daftar item pre-order">
+      <div class="container">
+        <div class="product-grid" id="productGrid"></div>
+        <div class="empty-state" id="emptyState">Tidak ada item yang cocok dengan pencarianmu.</div>
+      </div>
+    </section>
+
+    <!-- ===== ATURAN PO ===== -->
+    <section class="rules-section" aria-label="Alur dan aturan pre-order">
+      <div class="container">
+        <h2 class="section-title">Cara pesan &amp; aturan singkat</h2>
+        <div class="rules-grid">
+          <div class="rule-item">
+            <span class="rule-num">01</span>
+            <p class="rule-text"><strong>Pilih item</strong> lalu klik tombol "Pesan PO". Isi jumlah dan catatan custom jika perlu.</p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">02</span>
+            <p class="rule-text"><strong>Kirim ringkasan</strong> pesanan lewat WhatsApp. Kami balas dalam 1×24 jam untuk konfirmasi.</p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">03</span>
+            <p class="rule-text"><strong>DP 50%</strong> ditransfer maksimal 2 hari setelah konfirmasi. Tanpa DP, slot tidak ditahan.</p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">04</span>
+            <p class="rule-text"><strong>Pengiriman</strong> dijadwalkan sesuai batch. Bisa ambil sendiri atau kurir area kota.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">Dapur <span>&amp; Rupa</span> PO</div>
+      <div class="footer-links">
+        <a hre="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+           <a hre="mailto:halo@dapurdanrupa.id">halo@dapurdanrupa.id</a>
+      </div>
+      <div class="footer-copy">© 2026 Dapur &amp; Rupa PO. Dibuat dengan tenang.</div>
+    </div>
+  </footer>
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal">
+      <div class="modal-head">
+        <h2 class="modal-title" id="modalTitle">Nama Item</h2>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Tutup detail produk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-desc" id="modalDesc"></p>
+
+        <div class="modal-info">
+          <div class="modal-info-row">
+            <span class="modal-info-label">Harga satuan</span>
+            <span class="modal-info-value" id="modalPrice"></span>
+          </div>
+          <div class="modal-info-row">
+            <span class="modal-info-label">Jadwal PO</span>
+            <span class="modal-info-value" id="modalSchedule"></span>
+          </div>
+          <div class="modal-info-row">
+            <span class="modal-info-label">Durasi pembuatan</span>
+            <span class="modal-info-value" id="modalDuration"></span>
+          </div>
+          <div class="modal-info-row">
+            <span class="modal-info-label">Pembayaran</span>
+            <span class="modal-info-value" id="modalPayment"></span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Jumlah</span>
+          <div class="qty-stepper" role="group" aria-label="Atur jumlah pesanan">
+            <button type="button" class="qty-btn" id="qtyMinus" aria-label="Kurangi jumlah">−</button>
+            <span class="qty-value" id="qtyValue" aria-live="polite">1</span>
+            <button type="button" class="qty-btn" id="qtyPlus" aria-label="Tambah jumlah">+</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="noteInput">Catatan custom (opsional)</label>
+          <textarea
+            id="noteInput"
+            class="field-textarea"
+            placeholder="Contoh: tanpa kacang, warna cokelat, atau nama untuk label"
+          ></textarea>
+          <span class="field-hint">Tulis kebutuhan khusus di sini.</span>
+        </div>
+
+        <div class="modal-total">
+          <span class="modal-total-label">Total estimasi</span>
+          <span class="modal-total-value" id="modalTotal">Rp 0</span>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <a class="wa-submt" id="waSubmi" hre="#" target="_blank" re="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 -7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          Kirim Pesanan ke WhatsApp
+        </a>
+        <p class="modal-foot-note">Kamu akan diarahkan ke WhatsApp dengan ringkasan pesanan yang sudah terisi.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= KONFIGURASI MUDAH DIEDIT ================= */
+      const CONFIG = {
+        waNumber: '6281234567890', // ganti nomor WhatsApp admin
+        brandName: 'Dapur & Rupa PO'
+      };
+
+      /* ================= DATA PRODUK ================= */
+      const products = [
+        {
+          id: 'p01',
+          nama: 'Rendang Daging Sapi',
+          kategori: 'makanan',
+          harga: 85000,
+          gambar: 'https://images.unsplash.com/photo-1574653853027-5382a3d23a7d?auto=format&fit=crop&w=800&q=80',
+          deskripsi: 'Rendang daging sapi pilihan, dimasak perlahan 6 jam dengan rempah kering. Kemasan kotak 500 gram, tahan 3 hari di kulkas.',
+          status: 'tersedia',
+          durasi: 'Selesai 2 hari setelah batch tutup',
+          jadwal: 'Batch #04 — kirim Rabu',
+          pembayaran: 'DP 50%, pelunasan saat kirim',
+          catatan: 'Halal, tanpa pengawet'
+        },
+        {
+          id: 'p02',
+          nama: 'Sambal Bawang Homemade',
+          kategori: 'makanan',
+          harga: 35000,
+          gambar: 'https://images.unsplash.com/photo-1599785209707-a456fc1337bb?auto=format&fit=crop&w=800&q=80',
+          deskripsi: 'Sambal bawang goreng dengan minyak kelapa. Botol kaca 200 ml, tahan 2 minggu di kulkas.',
+          status: 'tersedia',
+          durasi: 'Siap 1 hari setelah batch tutup',
+          jadwal: 'Batch #04 — kirim Rabu',
+          pembayaran: 'DP 50%, pelunasan saat kirim',
+          catatan: 'Level pedas sedang'
+        },
+        {
+          id: 'p03',
+          nama: 'Kue Kering Nastar',
+          kategori: 'makanan',
+          harga: 65000,
+          gambar: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80',
+          deskripsi: 'Nastar lembut dengan selai nanas buatan sendiri. Toples 350 gram, tahan 3 minggu.',
+          status: 'terbatas',
+          durasi: 'Selesai 3 hari setelah batch tutup',
+          jadwal: 'Batch #04 — kirim Rabu',
+          pembayaran: 'DP 50%, pelunasan saat kirim',
+          catatan: 'Kuota tinggal 8 toples'
+        },
+        {
+          id: 'p04',
+          nama: 'Kopi Bubuk Lokal 200g',
+          kategori: 'makanan',
+          harga: 45000,
+          gambar: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=800&q=80',
+          deskripsi: 'Biji kopi Gayo disangrai medium, digiling halus. Kemasan zip lock 200 gram.',
+          status: 'tersedia',
+          durasi: 'Siap 1 hari setelah batch tutup',
+          jadwal: 'Batch #04 — kirim Rabu',
+          pembayaran: 'DP 50%, pelunasan saat kirim',
+          catatan: 'Bisa request gilingan kasar/halus'
+        },
+        {
+          id: 'p05',
+          nama: 'Tote Bag Kanvas Custom',
+          kategori: 'custom',
+          harga: 75000,
+          gambar: 'https://images.unsplash.com/photo-1597484662317-9bd7bdda2907?auto=format&fit=crop&w=800&q=80',
+          deskripsi: 'Tote bag kanvas tebal 12 oz, ukuran 35×40 cm. Bisa custom sablon nama atau ilustrasi sederhana.',
+          status: 'tersedia',
+          durasi: '7 hari setelah batch tutup',
+          jadwal: 'Batch #04 — kirim Rabu',
+          pembayaran: 'DP 50% untuk custom',
+          catatan: 'Tulis teks custom di kolom catatan'
+        },
+        {
+          id: 'p06',
+          nama: 'Apron Dapur Katun',
+          kategori: 'custom',
+          harga: 95000,
+          gambar: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=800&q=80',
+          deskripsi: 'Apron katun linen, ukuran dewasa, satu saku depan. Bisa custom bordir inisial.',
+          status: 'terbatas',
+          durasi: '5 hari setelah batch tutup',
+          jadwal: 'Batch #04 — kirim Rabu',
+          pembayaran: 'DP 50% untuk custom',
+          catatan: 'Pilihan warna: natural, hitam, olive'
+        },
+        {
+          id: 'p07',
+          nama: 'Lilin Aromaterapi 100ml',
+          kategori: 'custom',
+          harga: 55000,
+          gambar: 'https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=800&q=80',
+          deskripsi: 'Lilin soy wax dengan minyak esensial lavender atau kayu manis. Gelas kaca 100 ml, tahan 20 jam nyala.',
+          status: 'tersedia',
+          durasi: '2 hari setelah batch tutup',
+          jadwal: 'Batch #04 — kirim Rabu',
+          pembayaran: 'DP 50%, pelunasan saat kirim',
+          catatan: 'Pilih aroma di catatan'
+        },
+        {
+          id: 'p08',
+          nama: 'Pouch Kain Serut Custom',
+          kategori: 'custom',
+          harga: 40000,
+          gambar: 'https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=800&q=80',
+          deskripsi: 'Pouch kain ukuran 20×25 cm, cocok untuk hampers. Bisa custom nama atau tanggal.',
+          status: 'tersedia',
+          durasi: '4 hari setelah batch tutup',
+          jadwal: 'Batch #04 — kirim Rabu',
+          pembayaran: 'DP 50% untuk custom',
+          catatan: 'Minimal 2 pcs untuk custom nama'
+        }
+      ];
+
+      /* ================= UTIL ================= */
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function formatRupiah(n) {
+        return 'Rp ' + Number(n).toLocaleString('id-ID');
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getStatusMeta(status) {
+        if (status === 'terbatas') {
+          return { label: 'Kuota hampir penuh', cls: 'status-limited' };
+        }
+        if (status === 'tutup') {
+          return { label: 'Tutup untuk batch ini', cls: 'status-closed' };
+        }
+        return { label: 'Tersedia untuk PO', cls: '' };
+      }
+
+      /* ================= RENDER GRID ================= */
+      const productGrid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+      const resultCount = document.getElementById('resultCount');
+
+      let currentFilter = 'semua';
+      let currentQuery = '';
+
+      function getFilteredProducts() {
+        const q = currentQuery.trim().toLowerCase();
+        return products.filter(p => {
+          const matchKategori = currentFilter === 'semua' || p.kategori === currentFilter;
+          const matchQuery = !q || p.nama.toLowerCase().includes(q);
+          return matchKategori && matchQuery;
+        });
+      }
+
+      function renderGrid() {
+        const filtered = getFilteredProducts();
+        productGrid.innerHTML = '';
+
+        if (filtered.length === 0) {
+          emptyState.style.display = 'block';
+          resultCount.textContent = '';
+          return;
+        }
+
+        emptyState.style.display = 'none';
+        resultCount.textContent = 'Menampilkan ' + filtered.length + ' item';
+
+        filtered.forEach(p => {
+          const status = getStatusMeta(p.status);
+          const isClosed = p.status === 'tutup';
+
+          const card = document.createElement('article');
+          card.className = 'product-card';
+
+          const media = document.createElement('div');
+          media.className = 'product-media';
+          const img = document.createElement('img');
+          img.src = p.gambar;
+          img.alt = p.nama;
+          img.loading = 'lazy';
+          img.width = 800;
+          img.height = 600;
+          media.appendChild(img);
+
+          const body = document.createElement('div');
+          body.className = 'product-body';
+
+          const cat = document.createElement('div');
+          cat.className = 'product-category';
+          cat.textContent = p.kategori === 'custom' ? 'Barang Custom' : 'Makanan';
+
+          const name = document.createElement('h3');
+          name.className = 'product-name';
+          name.textContent = p.nama;
+
+          const price = document.createElement('div');
+          price.className = 'product-price';
+          price.textContent = formatRupiah(p.harga);
+
+          const meta = document.createElement('div');
+          meta.className = 'product-meta';
+
+          const statusLine = document.createElement('span');
+          statusLine.className = 'status-line' + (status.cls ? ' ' + status.cls : '');
+          const dot = document.createElement('span');
+          dot.className = 'status-dot';
+          dot.setAttribute('aria-hidden', 'true');
+          statusLine.appendChild(dot);
+          statusLine.appendChild(document.createTextNode(status.label));
+
+          const note = document.createElement('span');
+          note.className = 'product-note';
+          note.textContent = p.durasi;
+
+          meta.appendChild(statusLine);
+          meta.appendChild(note);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'po-btn';
+          btn.textContent = isClosed ? 'Kuota penuh' : 'Pesan PO';
+          btn.disabled = isClosed;
+          btn.addEventListener('click', () => openModal(p.id));
+
+          body.appendChild(cat);
+          body.appendChild(name);
+          body.appendChild(price);
+          body.appendChild(meta);
+          body.appendChild(btn);
+
+          card.appendChild(media);
+          card.appendChild(body);
+          productGrid.appendChild(card);
+        });
+      }
+
+      /* ================= FILTER & SEARCH ================= */
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+          currentFilter = btn.dataset.filter;
+          renderGrid();
+        });
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      let searchTimer;
+      searchInput.addEventListener('input', () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          currentQuery = searchInput.value;
+          renderGrid();
+        }, 150);
+      });
+
+      /* ================= MODAL ================= */
+      const modalOverlay = document.getElementById('modalOverlay');
+      const modal = document.getElementById('modal');
+      const modalClose = document.getElementById('modalClose');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDesc = document.getElementById('modalDesc');
+      const modalPrice = document.getElementById('modalPrice');
+      const modalSchedule = document.getElementById('modalSchedule');
+      const modalDuration = document.getElementById('modalDuration');
+      const modalPayment = document.getElementById('modalPayment');
+      const qtyMinus = document.getElementById('qtyMinus');
+      const qtyPlus = document.getElementById('qtyPlus');
+      const qtyValue = document.getElementById('qtyValue');
+      const noteInput = document.getElementById('noteInput');
+      const modalTotal = document.getElementById('modalTotal');
+      const waSubmit = document.getElementById('waSubmit');
+
+      let activeProduct = null;
+      let qty = 1;
+
+      function updateTotal() {
+        if (!activeProduct) return;
+        modalTotal.textContent = formatRupiah(activeProduct.harga * qty);
+        qtyValue.textContent = String(qty);
+        updateWaLink();
+      }
+
+      function updateWaLink() {
+        if (!activeProduct) return;
+        const lines = [
+          'Halo ' + CONFIG.brandName + ', saya mau pesan:',
+          '',
+          '• Item: ' + activeProduct.nama,
+          '• Jumlah: ' + qty,
+          '• Harga satuan: ' + formatRupiah(activeProduct.harga),
+          '• Total estimasi: ' + formatRupiah(activeProduct.harga * qty),
+          '• Jadwal: ' + activeProduct.jadwal
+        ];
+
+        const note = noteInput.value.trim();
+        if (note) {
+          lines.push('• Catatan: ' + note);
+        }
+
+        lines.push('');
+        lines.push('Terima kasih.');
+
+        const text = lines.join('\n');
+        waSubmit.href = 'https://wa.me/' + CONFIG.waNumber + '?text=' + encodeURIComponent(text);
+      }
+
+      function openModal(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+
+        activeProduct = product;
+        qty = 1;
+        noteInput.value = '';
+
+        modalTitle.textContent = product.nama;
+        modalDesc.textContent = product.deskripsi;
+        modalPrice.textContent = formatRupiah(product.harga);
+        modalSchedule.textContent = product.jadwal;
+        modalDuration.textContent = product.durasi;
+        modalPayment.textContent = product.pembayaran;
+
+        updateTotal();
+
+        modalOverlay.classList.add('open');
+        modalOverlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+
+        // Fokus ke tombol tutup sebagai titik masuk yang aman
+        setTimeout(() => modalClose.focus(), 50);
+      }
+
+      function closeModal() {
+        modalOverlay.classList.remove('open');
+        modalOverlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        activeProduct = null;
+      }
+
+      modalClose.addEventListener('click', closeModal);
+
+      modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalOverlay.classList.contains('open')) {
+          closeModal();
+        }
+      });
+
+      qtyMinus.addEventListener('click', () => {
+        if (qty > 1) {
+          qty -= 1;
+          updateTotal();
+        }
+      });
+
+      qtyPlus.addEventListener('click', () => {
+        if (qty < 99) {
+          qty += 1;
+          updateTotal();
+        }
+      });
+
+      noteInput.addEventListener('input', updateWaLink);
+
+      /* ================= RENDER AWAL ================= */
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>
